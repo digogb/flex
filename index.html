@@ -55,7 +55,7 @@
   }
   .phase button[aria-pressed="true"] { background: var(--surface2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
 
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; }
   .tab {
     border: 1px solid var(--border); background: var(--surface); color: var(--dim);
     border-radius: 10px; padding: .45rem .2rem .4rem; cursor: pointer; text-align: center;
@@ -63,7 +63,7 @@
   }
   .tab b { display: block; font-size: .98rem; font-weight: 600; letter-spacing: .5px; color: var(--text); }
   .tab small { display: block; font-size: .64rem; margin-top: .1rem; font-variant-numeric: tabular-nums; }
-  .tab[data-k="sup"] b { color: var(--sup); } .tab[data-k="inf"] b { color: var(--inf); } .tab[data-k="guia"] b { color: var(--cardio); } .tab[data-k="core"] b { color: var(--core); } .card.mj h3 { color: var(--r); } .day.k b { color: var(--core); }
+  .tab[data-k="sup"] b { color: var(--sup); } .tab[data-k="inf"] b { color: var(--inf); } .tab[data-k="guia"] b { color: var(--cardio); } .tab[data-k="core"] b { color: var(--core); } .tab[data-k="r"] b { color: var(--r); } .day.d b { color: var(--r); } .card h4 { font: 500 .72rem 'Source Sans 3', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--dim); margin: .7rem 0 .35rem; } .card h4:first-of-type { margin-top: 0; } .card.mj h3 { color: var(--r); } .day.k b { color: var(--core); }
   .tab[aria-selected="true"] { background: var(--surface2); border-color: var(--acc); color: var(--text); }
   .tab.done small { color: var(--ok); }
   :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -213,7 +213,16 @@
         { n: 'Desenvolvimento sentado m\u00e1quina', s: [3], r: '10\u201312', rest: 75 },
         { n: 'Cadeira extensora', s: [2], r: '12\u201315', rest: 60 },
         { n: 'Crucifixo invertido (m\u00e1quina)', s: [2], r: '15', rest: 45 },
-        { n: 'Tr\u00edceps franc\u00eas sentado', s: [2], r: '10\u201312', rest: 45 } ] } ] }
+        { n: 'Tr\u00edceps franc\u00eas sentado', s: [2], r: '10\u201312', rest: 45 } ] } ] },
+    fullD: { tab: 'D', k: 'r', title: 'Treino D \u00b7 opcional', sub: 'S\u00e1bado nas f\u00e9rias \u00b7 bra\u00e7o, ombro e core', groups: [
+      { g: 'Principal', c: 'main', ex: [
+        { n: 'Rosca direta sentado (halteres)', s: [3], r: '10\u201312', rest: 60 },
+        { n: 'Tr\u00edceps corda (polia)', s: [3], r: '10\u201312', rest: 60 },
+        { n: 'Eleva\u00e7\u00e3o lateral (halteres)', s: [3], r: '12\u201315', rest: 45 },
+        { n: 'Panturrilha em p\u00e9', s: [3], r: '12\u201315', rest: 45 } ] },
+      { g: 'Core', c: 'core', ex: [
+        { n: 'Prancha lateral', s: [2], r: '30s', u: 'por lado', rest: 30 },
+        { n: 'Dead bug', s: [2], r: '8', u: 'por lado', rest: 30 } ] } ] }
   };
   function minutes(id) {
     var t = 0;
@@ -224,8 +233,8 @@
     }); });
     return Math.round(t / 60);
   }
-  var ORDER = ['fullA', 'fullB', 'fullC', 'guia'];
-  var BYDAY = { 2: 'fullA', 3: 'fullB', 5: 'fullC' };
+  var ORDER = ['fullA', 'fullB', 'fullC', 'fullD', 'guia'];
+  var BYDAY = { 2: 'fullA', 3: 'fullB', 5: 'fullC', 6: 'fullD' };
 
   function load(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -311,10 +320,15 @@
     panel.innerHTML =
       '<div class="panel-head"><div><h2>Guia</h2><p>Regras que valem para todos os treinos</p></div></div>' +
       '<div class="cards">' +
-      '<div class="card sem"><h3>Semana</h3><div class="week">' +
-      '<div class="day c"><b>SEG</b>T\u00eanis</div><div class="day s"><b>TER</b>Full A</div><div class="day i"><b>QUA</b>Full B</div>' +
-      '<div class="day c"><b>QUI</b>T\u00eanis</div><div class="day k"><b>SEX</b>Full C</div><div class="day c"><b>S\u00c1B</b>T\u00eanis ou corrida</div><div class="day"><b>DOM</b>Folga</div></div>' +
-      '<p style="margin-top:.6rem">T\u00eanis mudou de dia? A academia vai para os dias sem jogo. A regra \u00e9 <b>3 treinos de for\u00e7a por semana</b>, nunca menos de 2. Com o Mounjaro, eles \u00e9 que seguram o m\u00fasculo.</p></div>' +
+      '<div class="card sem"><h3>Semana</h3>' +
+      '<h4>F\u00e9rias \u00b7 dezembro</h4><div class="week">' +
+      '<div class="day c"><b>SEG</b>T\u00eanis</div><div class="day s"><b>TER</b>A + corrida</div><div class="day i"><b>QUA</b>B</div>' +
+      '<div class="day c"><b>QUI</b>T\u00eanis</div><div class="day k"><b>SEX</b>C + corrida</div><div class="day d"><b>S\u00c1B</b>D, t\u00eanis ou corrida</div><div class="day"><b>DOM</b>Folga</div></div>' +
+      '<h4>Trabalho \u00b7 a partir de janeiro</h4><div class="week">' +
+      '<div class="day c"><b>SEG</b>T\u00eanis</div><div class="day s"><b>TER</b>A</div><div class="day i"><b>QUA</b>B</div>' +
+      '<div class="day c"><b>QUI</b>T\u00eanis</div><div class="day k"><b>SEX</b>C</div><div class="day c"><b>S\u00c1B</b>Corrida ou t\u00eanis</div><div class="day"><b>DOM</b>Folga</div></div>' +
+      '<p style="margin-top:.6rem"><b>Entrada nas f\u00e9rias:</b> semana de 14/12 com 1 corrida \u00b7 21/12 com 2 \u00b7 28/12 libera o D. S\u00e1bado \u00e9 um s\u00f3: D, t\u00eanis ou corrida.</p>' +
+      '<p style="margin-top:.4rem">T\u00eanis mudou de dia? A academia vai para os dias sem jogo. O inegoci\u00e1vel s\u00e3o <b>A, B e C</b>, nunca menos de 2 por semana. D e corrida extra s\u00e3o os primeiros a sair.</p></div>' +
       '<div class="card mj"><h3>Mounjaro e treino</h3><ul>' +
       '<li>Pouca fome n\u00e3o \u00e9 motivo para pular treino nem o pr\u00e9-treino</li>' +
       '<li>N\u00e3o treine em jejum: tontura e fraqueza aparecem antes, ainda mais com o rem\u00e9dio da press\u00e3o</li>' +
@@ -332,10 +346,12 @@
       '<div class="card cardio"><h3>T\u00eanis e corrida</h3><ul>' +
       '<li>T\u00eanis j\u00e1 \u00e9 cardio intenso (zona 3\u20134 no Garmin). No m\u00e1ximo 3 jogos por semana</li>' +
       '<li>\u00c1gua: 500 ml antes do jogo e cerca de 500 ml por hora de quadra</li>' +
-      '<li><b>Corrida, volta gradual</b> (1\u00d7 por semana, no lugar de 1 jogo ou no s\u00e1bado livre):</li>' +
-      '<li>Sem. 1\u20132: 5 min andando e depois 8\u00d7 (1 min trotando, 2 min andando)</li>' +
-      '<li>Sem. 3\u20134: 6\u00d7 (3 min trotando, 1 min andando)</li>' +
-      '<li>Sem. 5\u20136: 25 min cont\u00ednuos, num ritmo em que d\u00ea para conversar</li>' +
+      '<li><b>Corrida:</b> leve, em zona 2 (d\u00e1 para conversar). F\u00e9rias: depois do A e do C. Trabalho: 1\u00d7 por semana</li>' +
+      '<li>Dia de academia + corrida: corrida depois da muscula\u00e7\u00e3o, nunca antes</li>' +
+      '<li><b>Progress\u00e3o</b> (conta por n\u00famero de corridas, n\u00e3o por semana do calend\u00e1rio):</li>' +
+      '<li>Corridas 1\u20134: 5 min andando e depois 8\u00d7 (1 min trotando, 2 min andando)</li>' +
+      '<li>Corridas 5\u20138: 6\u00d7 (3 min trotando, 1 min andando)</li>' +
+      '<li>Corrida 9 em diante: 25 min cont\u00ednuos</li>' +
       '<li>S\u00f3 avan\u00e7a se a virilha estiver em 0/10 no dia seguinte</li></ul></div>' +
       '<div class="card dor"><h3>Se a virilha voltar</h3><div class="scale" aria-hidden="true">' +
       '<span style="background:#4ade8033">0</span><span style="background:#4ade8033">1</span><span style="background:#4ade8033">2</span><span style="background:#4ade8033">3</span>' +
