@@ -154,6 +154,8 @@
   .mins { color: var(--text); font-weight: 600; }
   .ex.ss, .ex.ss2 { box-shadow: inset 3px 0 0 var(--acc); }
   .ex.ss2 { border-top: 1px dashed #2a2a35; }
+  .vid { display: inline-block; margin-top: .3rem; font: 600 .72rem 'Source Sans 3', sans-serif; color: var(--acc); text-decoration: none; border: 1px solid var(--border); border-radius: 99px; padding: .12rem .6rem; background: var(--bg); }
+  .vid:active { background: var(--surface2); }
   .bi { display: block; font-size: .62rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--acc); margin-bottom: .15rem; }
 </style>
 </head>
@@ -183,12 +185,12 @@
 <script>
 (function () {
   var R = [
-    { n: 'Copenhagen curto', d: 'Joelho de cima no banco \u00b7 seguro da virilha', s: [2], r: '20\u201330s', u: 'por lado', rest: 30, tag: 1 }
+    { n: 'Copenhagen curto', q: 'copenhagen adutor joelho apoiado banco execu\u00e7\u00e3o', d: 'Joelho de cima no banco \u00b7 seguro da virilha', s: [2], r: '20\u201330s', u: 'por lado', rest: 30, tag: 1 }
   ];
   var D = {
     fullA: { tab: 'A', k: 'sup', title: 'Full body A', sub: 'Ter\u00e7a \u00b7 quadr\u00edceps e empurrar', groups: [
       { g: 'Principal', c: 'main', ex: [
-        { n: 'Agachamento goblet', d: 'Halter no peito; des\u00e7a at\u00e9 onde for confort\u00e1vel e aprofunde a cada semana', s: [3], r: '8\u201310', rest: 90, tag: 1 },
+        { n: 'Agachamento goblet', q: 'agachamento goblet com halter execu\u00e7\u00e3o correta', d: 'Halter no peito; des\u00e7a at\u00e9 onde for confort\u00e1vel e aprofunde a cada semana', s: [3], r: '8\u201310', rest: 90, tag: 1 },
         { n: 'Supino reto m\u00e1quina', s: [3], r: '8\u201312', rest: 75 },
         { n: 'Puxada alta (frente)', s: [3], r: '8\u201312', rest: 75 },
         { n: 'Mesa flexora', s: [3], r: '10\u201312', rest: 60 },
@@ -198,10 +200,10 @@
         { n: 'Prancha frontal', s: [2], r: '45s', u: 'tempo', rest: 30 } ] } ] },
     fullB: { tab: 'B', k: 'inf', title: 'Full body B', sub: 'Quinta \u00b7 gl\u00fateo e puxar', groups: [
       { g: 'Principal', c: 'main', ex: [
-        { n: 'Hip thrust', s: [3], r: '8\u201312', rest: 90 },
-        { n: 'Remada baixa com tri\u00e2ngulo', s: [3], r: '10\u201312', rest: 75 },
+        { n: 'Hip thrust', q: 'hip thrust barra execu\u00e7\u00e3o correta', s: [3], r: '8\u201312', rest: 90 },
+        { n: 'Remada baixa com tri\u00e2ngulo', q: 'remada baixa tri\u00e2ngulo polia execu\u00e7\u00e3o correta', s: [3], r: '10\u201312', rest: 75 },
         { n: 'Supino inclinado com halteres', s: [3], r: '8\u201312', rest: 75 },
-        { n: 'Afundo estacion\u00e1rio', d: 'S\u00f3 peso do corpo nas 2 primeiras semanas; depois halteres leves', s: [2], r: '8\u201310', u: 'por perna', rest: 60, tag: 1 },
+        { n: 'Afundo estacion\u00e1rio', q: 'afundo estacion\u00e1rio execu\u00e7\u00e3o correta', d: 'S\u00f3 peso do corpo nas 2 primeiras semanas; depois halteres leves', s: [2], r: '8\u201310', u: 'por perna', rest: 60, tag: 1 },
         { n: 'Cadeira adutora', d: 'Carga normal agora; progride como os outros', s: [3], r: '12\u201315', rest: 45 },
         { n: 'Panturrilha sentado', s: [3], r: '15', rest: 45 },
         { n: 'Rosca direta sentado (halteres)', s: [2], r: '10\u201312', rest: 45 } ] } ] },
@@ -212,8 +214,8 @@
         { n: 'Remada sentada m\u00e1quina', s: [3], r: '10\u201312', rest: 75 },
         { n: 'Desenvolvimento sentado m\u00e1quina', s: [3], r: '10\u201312', rest: 75 },
         { n: 'Cadeira extensora', s: [2], r: '12\u201315', rest: 60 },
-        { n: 'Crucifixo invertido (m\u00e1quina)', s: [2], r: '15', rest: 45 },
-        { n: 'Tr\u00edceps franc\u00eas sentado', s: [2], r: '10\u201312', rest: 45 } ] } ] },
+        { n: 'Crucifixo invertido (m\u00e1quina)', q: 'crucifixo invertido peck deck deltoide posterior execu\u00e7\u00e3o', s: [2], r: '15', rest: 45 },
+        { n: 'Tr\u00edceps franc\u00eas sentado', q: 'tr\u00edceps franc\u00eas sentado halter execu\u00e7\u00e3o correta', s: [2], r: '10\u201312', rest: 45 } ] } ] },
     fullD: { tab: 'D', k: 'r', title: 'Treino D \u00b7 opcional', sub: 'Sexta nas f\u00e9rias \u00b7 bra\u00e7o, ombro e core', groups: [
       { g: 'Principal', c: 'main', ex: [
         { n: 'Rosca direta sentado (halteres)', s: [3], r: '10\u201312', rest: 60 },
@@ -222,7 +224,7 @@
         { n: 'Panturrilha em p\u00e9', s: [3], r: '12\u201315', rest: 45 } ] },
       { g: 'Core', c: 'core', ex: [
         { n: 'Prancha lateral', s: [2], r: '30s', u: 'por lado', rest: 30 },
-        { n: 'Dead bug', s: [2], r: '8', u: 'por lado', rest: 30 } ] } ] }
+        { n: 'Dead bug', q: 'dead bug exerc\u00edcio abdominal execu\u00e7\u00e3o', s: [2], r: '8', u: 'por lado', rest: 30 } ] } ] }
   };
   function minutes(id) {
     var t = 0;
@@ -286,7 +288,9 @@
       (e.ss ? '<span class="bi">bi-set \u00b7 alterne com o de baixo</span>' : '') + e.n +
       (e.tag ? '<span class="new">' + (x.g === 'reab' ? 'adutor' : 'novo') + '</span>' : '') +
       (e.d ? '<em>' + e.d + '</em>' : '') +
-      '<span class="reps">' + e.r + '<small>' + (e.u || 'reps') + '</small></span></div><div class="sets">';
+      '<span class="reps">' + e.r + '<small>' + (e.u || 'reps') + '</small></span>' +
+      '<a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' +
+      encodeURIComponent(e.q || ('como fazer ' + e.n.replace(/\s*\(.*?\)/g, '') + ' execu\u00e7\u00e3o correta')) + '">\u25b6 execu\u00e7\u00e3o</a></div><div class="sets">';
     for (var i = 0; i < n; i++) {
       h += '<button type="button" class="set" data-id="' + id + '" data-key="' + x.key + '" data-i="' + i + '" data-rest="' +
         (e.rest === 0 ? 0 : (e.rest || 90)) + '" aria-pressed="' + (d[i] ? 'true' : 'false') + '" aria-label="' + e.n + ', s\u00e9rie ' + (i + 1) + '">' + (i + 1) + '</button>';
